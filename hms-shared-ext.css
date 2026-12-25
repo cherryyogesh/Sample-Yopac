@@ -1,0 +1,264 @@
+/* ==========================================================================
+   YOPAC HMS — Shared Extensions for Upgraded Role Dashboards
+   Brings Admin's botanical sparklines, right alert rails, bed cards, POS cart,
+   printable report/Rx/token/invoice layouts & responsive polish to all 6 roles.
+   ========================================================================== */
+
+body.admin-botanical .workspace {
+  padding-bottom: 84px;
+}
+
+.role-main-rail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 316px;
+  gap: 16px;
+  margin-bottom: 16px;
+  align-items: start;
+}
+
+.role-kpi-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.role-kpi {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: linear-gradient(145deg, rgba(255, 255, 252, 0.86) 0%, rgba(244, 249, 240, 0.74) 100%);
+  box-shadow: 0 8px 22px -10px rgba(26, 62, 36, 0.08);
+  padding: 14px 16px 10px;
+}
+
+.role-kpi-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.role-kpi-lbl {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #556b5b;
+}
+
+.role-kpi-val {
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: #143622;
+  margin-top: 6px;
+  letter-spacing: -0.02em;
+}
+
+.role-kpi-sub {
+  font-size: 0.71rem;
+  color: #5b7261;
+  margin-top: 2px;
+}
+
+.role-kpi-wave {
+  width: 100%;
+  height: 30px;
+  display: block;
+  margin-top: 4px;
+}
+
+/* Ward / Bed Monitoring Grid (Nursing) */
+.bed-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.bed-card {
+  border-radius: 15px;
+  border: 1px solid rgba(22, 58, 36, 0.11);
+  background: rgba(255, 255, 252, 0.88);
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  box-shadow: 0 6px 16px -10px rgba(26, 62, 36, 0.09);
+}
+
+.bed-card.is-observe {
+  border-color: rgba(217, 119, 6, 0.35);
+  background: linear-gradient(160deg, rgba(255, 251, 235, 0.9) 0%, rgba(255, 255, 252, 0.9) 100%);
+}
+
+.bed-card.is-critical {
+  border-color: rgba(220, 38, 38, 0.38);
+  background: linear-gradient(160deg, rgba(254, 242, 242, 0.9) 0%, rgba(255, 255, 252, 0.9) 100%);
+}
+
+.bed-vitals-mini {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  font-size: 0.72rem;
+  color: #556b5b;
+}
+
+.bed-vitals-mini strong {
+  display: block;
+  font-size: 0.82rem;
+  color: #143622;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Barcode sample chip (Laboratory) */
+.barcode-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #f4f7f1;
+  border: 1px dashed rgba(22, 58, 36, 0.25);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.71rem;
+  color: #143622;
+}
+
+.barcode-bars {
+  width: 18px;
+  height: 11px;
+  background: repeating-linear-gradient(90deg, #143622 0 1.5px, transparent 1.5px 3.2px);
+}
+
+/* Allergy badge (Doctor) */
+.allergy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* Pharmacy POS Grid */
+.pos-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.pos-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(22, 58, 36, 0.08);
+  font-size: 0.8rem;
+}
+
+.pos-total-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 0.82rem;
+  color: #415c49;
+}
+
+.pos-total-row.grand {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1.5px solid rgba(22, 58, 36, 0.14);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #143622;
+}
+
+/* Printable document sheet inside modal */
+.print-doc {
+  border: 1px solid rgba(22, 58, 36, 0.14);
+  border-radius: 12px;
+  padding: 20px 22px;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.print-doc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #1b5e36;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.print-doc-logo {
+  height: 28px;
+  width: auto;
+  display: block;
+}
+
+.print-token-big {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1b5e36;
+  letter-spacing: -0.02em;
+  text-align: center;
+  padding: 12px;
+  border-radius: 12px;
+  background: #eef6ea;
+  border: 1px dashed #6da472;
+  margin: 10px 0 14px;
+}
+
+@media (max-width: 1220px) {
+  .role-main-rail,
+  .pos-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .role-kpi-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bed-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .role-kpi-4,
+  .bed-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .modal-overlay,
+  .modal-overlay * {
+    visibility: visible;
+  }
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: #ffffff;
+    padding: 0;
+  }
+  .modal-head,
+  .modal-foot {
+    display: none !important;
+  }
+  .modal-dialog {
+    box-shadow: none;
+    max-width: 100%;
+    max-height: none;
+  }
+}

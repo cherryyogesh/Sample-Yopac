@@ -1,0 +1,1724 @@
+/* ==========================================================================
+   YOPAC Admin Dashboard — Botanical Frosted-Glass UI (Image 1 Aesthetic)
+   Scoped cleanly under body.admin-botanical so all other 6 dashboards keep
+   their crisp enterprise layout untouched.
+   ========================================================================== */
+
+body.admin-botanical {
+  background:
+    radial-gradient(ellipse 64% 58% at 10% 8%, #f8f9ed 0%, #eff4e3 42%, transparent 74%),
+    radial-gradient(ellipse 60% 72% at 96% 88%, #cfe2c3 0%, #e1edd6 44%, transparent 76%),
+    radial-gradient(ellipse 46% 42% at 88% 8%, #d6e7cb 0%, rgba(230, 240, 222, 0.25) 62%, transparent 80%),
+    linear-gradient(132deg, #f5f7ea 0%, #ecf2e4 52%, #dcead1 100%);
+  color: #163322;
+}
+
+body.admin-botanical::before {
+  content: '';
+  position: fixed;
+  right: -120px;
+  top: -90px;
+  width: 460px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(164, 198, 146, 0.28) 0%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.admin-botanical .hms-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Translucent Botanical Sidebar ---------- */
+body.admin-botanical .sidebar {
+  width: 248px;
+  background: linear-gradient(180deg, rgba(248, 250, 241, 0.88) 0%, rgba(238, 245, 232, 0.86) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: #1f3b2b;
+  border-right: 1px solid rgba(22, 58, 36, 0.08);
+  transition: width 0.22s ease, transform 0.24s ease;
+}
+
+body.admin-botanical.sidebar-collapsed .sidebar {
+  width: 78px;
+}
+
+body.admin-botanical.sidebar-collapsed .hms-main {
+  margin-left: 78px;
+}
+
+body.admin-botanical.sidebar-collapsed .sidebar-search,
+body.admin-botanical.sidebar-collapsed .nav-item span,
+body.admin-botanical.sidebar-collapsed .nav-badge,
+body.admin-botanical.sidebar-collapsed .nav-section-label,
+body.admin-botanical.sidebar-collapsed .collapse-label,
+body.admin-botanical.sidebar-collapsed .sidebar-copy,
+body.admin-botanical.sidebar-collapsed .sidebar-logout span,
+body.admin-botanical.sidebar-collapsed .brand-sub,
+body.admin-botanical.sidebar-collapsed .sidebar-switcher,
+body.admin-botanical.sidebar-collapsed .sidebar-module-shortcut .shortcut-text {
+  display: none;
+}
+
+body.admin-botanical.sidebar-collapsed .sidebar-brand {
+  justify-content: center;
+  padding: 10px 8px;
+}
+
+body.admin-botanical.sidebar-collapsed .brand-link {
+  align-items: center;
+}
+
+body.admin-botanical.sidebar-collapsed .sidebar-logo-img {
+  height: 28px;
+  max-width: 44px;
+  object-fit: contain;
+}
+
+body.admin-botanical.sidebar-collapsed.is-admin-role .sidebar-module-shortcut {
+  margin: 4px auto 6px;
+  padding: 8px;
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+}
+
+body.admin-botanical.sidebar-collapsed .sidebar-collapse-btn,
+body.admin-botanical.sidebar-collapsed a.sidebar-logout {
+  justify-content: center;
+  padding: 8px;
+}
+
+body.admin-botanical.sidebar-collapsed .sidebar-collapse-btn svg {
+  transform: rotate(180deg);
+}
+
+body.admin-botanical.sidebar-collapsed .nav-item {
+  justify-content: center;
+  padding: 10px;
+}
+
+body.admin-botanical .sidebar-brand {
+  height: 68px;
+  padding: 10px 18px;
+  border-bottom: 1px solid rgba(22, 58, 36, 0.06);
+}
+
+body.admin-botanical .brand-sub {
+  color: #5b7261;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+body.admin-botanical .sidebar-switcher {
+  padding: 8px 14px 4px;
+  border-bottom: 0;
+}
+
+body.admin-botanical .switcher-label {
+  display: none;
+}
+
+body.admin-botanical .switcher-select {
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid rgba(22, 58, 36, 0.11);
+  background: rgba(255, 255, 252, 0.72)
+    url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%23234a31' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 10px center;
+  color: #183a26;
+  font-size: 0.78rem;
+}
+
+/* Sidebar Ctrl+K search pill (Image 1 & Image 2) */
+.sidebar-search {
+  display: none;
+  padding: 8px 14px 6px;
+}
+
+body.admin-botanical .sidebar-search {
+  display: block;
+}
+
+.sidebar-search-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-search-inner svg {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: #5f7564;
+  pointer-events: none;
+}
+
+.sidebar-search-inner input {
+  width: 100%;
+  height: 35px;
+  padding: 0 48px 0 31px;
+  border-radius: 11px;
+  border: 1px solid rgba(22, 58, 36, 0.11);
+  background: rgba(255, 255, 252, 0.78);
+  color: #163322;
+  font-size: 0.77rem;
+  outline: none;
+}
+
+.sidebar-search-inner input:focus {
+  border-color: #2f7d47;
+  box-shadow: 0 0 0 3px rgba(47, 125, 71, 0.12);
+}
+
+.kbd-hint {
+  position: absolute;
+  right: 8px;
+  font-size: 0.63rem;
+  font-weight: 600;
+  color: #5f7564;
+  background: rgba(22, 58, 36, 0.06);
+  padding: 2px 5px;
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+body.admin-botanical .sidebar-nav {
+  padding: 6px 12px 8px;
+  gap: 1.5px;
+}
+
+body.admin-botanical .nav-section-label {
+  color: #6b806f;
+  padding: 9px 10px 4px;
+  font-size: 0.62rem;
+}
+
+body.admin-botanical .nav-item {
+  color: #284233;
+  font-size: 0.80rem;
+  font-weight: 500;
+  padding: 7.5px 11px;
+  border-radius: 10px;
+  gap: 9px;
+}
+
+body.admin-botanical .nav-item svg {
+  width: 16px;
+  height: 16px;
+  color: #365742;
+  opacity: 0.9;
+}
+
+body.admin-botanical .nav-item:hover {
+  background: rgba(27, 94, 54, 0.07);
+  color: #11351f;
+}
+
+/* Signature Image 1 lush botanical active pill */
+body.admin-botanical .nav-item.is-active {
+  background: linear-gradient(90deg, #1b5e36 0%, #5b9a58 100%);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 6px 16px -4px rgba(27, 94, 54, 0.34);
+}
+
+body.admin-botanical .nav-item.is-active svg {
+  color: #ffffff;
+  opacity: 1;
+}
+
+body.admin-botanical .nav-badge {
+  background: #dcfce7;
+  color: #166534;
+  font-size: 0.64rem;
+  padding: 1px 6px;
+}
+
+body.admin-botanical .nav-badge.new-tag {
+  background: #be185d;
+  color: #ffffff;
+  font-size: 0.58rem;
+  letter-spacing: 0.03em;
+}
+
+body.admin-botanical .nav-badge.dot-only {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  background: #e11d48;
+  border-radius: 50%;
+}
+
+body.admin-botanical .nav-item.is-active .nav-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* Signature Image 1 bottom pinned module shortcut inside sidebar */
+.sidebar-module-shortcut {
+  display: none;
+  margin: 4px 12px 6px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1px solid rgba(27, 94, 54, 0.14);
+  background: linear-gradient(135deg, rgba(220, 238, 214, 0.85) 0%, rgba(239, 247, 234, 0.88) 100%);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.admin-botanical .sidebar-module-shortcut {
+  display: none;
+}
+
+body.admin-botanical.is-admin-role .sidebar-module-shortcut {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.sidebar-module-shortcut:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(27, 94, 54, 0.12);
+}
+
+.shortcut-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #1b5e36;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.shortcut-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.shortcut-title {
+  display: block;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: #153a24;
+  line-height: 1.2;
+}
+
+.shortcut-sub {
+  display: block;
+  font-size: 0.65rem;
+  color: #4f6b56;
+  margin-top: 1px;
+}
+
+body.admin-botanical .sidebar-footer {
+  padding: 8px 12px 10px;
+  border-top: 1px solid rgba(22, 58, 36, 0.08);
+}
+
+.sidebar-collapse-btn {
+  display: none;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #3a5644;
+  font-size: 0.77rem;
+  font-weight: 600;
+  padding: 7px 10px;
+  border-radius: 9px;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+body.admin-botanical .sidebar-collapse-btn {
+  display: flex;
+}
+
+.sidebar-collapse-btn:hover {
+  background: rgba(27, 94, 54, 0.07);
+}
+
+.sidebar-collapse-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+body.admin-botanical a.sidebar-logout {
+  color: #284233;
+  padding: 6px 10px;
+  font-size: 0.77rem;
+  font-weight: 600;
+}
+
+body.admin-botanical a.sidebar-logout:hover {
+  background: rgba(27, 94, 54, 0.08);
+  color: #11351f;
+}
+
+body.admin-botanical .kpi-icon {
+  background: #e7f0e2;
+  color: #1b5e36;
+}
+
+body.admin-botanical .kpi-icon.teal {
+  background: #dcfce7;
+  color: #166534;
+}
+
+body.admin-botanical .kpi-value {
+  color: #123320;
+}
+
+body.admin-botanical .queue-item {
+  background: transparent;
+  border-bottom-color: rgba(22, 58, 36, 0.08);
+}
+
+body.admin-botanical .queue-item:hover {
+  background: rgba(235, 244, 230, 0.55);
+}
+
+body.admin-botanical .queue-item.is-selected {
+  background: rgba(220, 242, 224, 0.72);
+  box-shadow: inset 3px 0 0 #1b5e36;
+}
+
+body.admin-botanical .queue-name {
+  color: #143622;
+}
+
+body.admin-botanical .vital-tile {
+  background: rgba(244, 249, 240, 0.85);
+  border-color: rgba(22, 58, 36, 0.1);
+}
+
+body.admin-botanical .vital-val {
+  color: #143622;
+}
+
+body.admin-botanical .badge.teal {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #bbf7d0;
+}
+
+body.admin-botanical .callout {
+  border-color: rgba(27, 94, 54, 0.24);
+  background: rgba(232, 246, 230, 0.82);
+  color: #14532d;
+}
+
+body.admin-botanical .toolbar {
+  background: rgba(241, 247, 237, 0.68);
+  border-bottom-color: rgba(22, 58, 36, 0.08);
+}
+
+body.admin-botanical .progress-fill,
+body.admin-botanical .progress-fill.navy {
+  background: linear-gradient(90deg, #1b5e36 0%, #569959 100%);
+}
+
+body.admin-botanical .bar-fill {
+  background: linear-gradient(180deg, #4f9e60 0%, #1b5e36 100%);
+}
+
+body.admin-botanical .modal-title {
+  color: #143622;
+}
+
+body.admin-botanical .hms-toast {
+  background: #143b24;
+  color: #f4f8f1;
+}
+
+body.admin-botanical .btn-primary {
+  background: linear-gradient(90deg, #1b5e36 0%, #2f7d47 100%);
+  border-color: #1b5e36;
+  color: #ffffff;
+}
+
+body.admin-botanical .btn-primary:hover {
+  background: #14532d;
+  border-color: #14532d;
+}
+
+body.admin-botanical .sidebar-copy {
+  color: #708474;
+  font-size: 0.61rem;
+  margin-top: 6px;
+}
+
+/* ---------- Translucent Top Bar ---------- */
+body.admin-botanical .hms-main {
+  margin-left: 248px;
+}
+
+body.admin-botanical .topbar {
+  background: rgba(247, 249, 240, 0.62);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(22, 58, 36, 0.06);
+  height: 64px;
+}
+
+.admin-branch-pill {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 252, 0.76);
+  box-shadow: 0 3px 12px rgba(24, 58, 34, 0.05);
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: #173a25;
+  white-space: nowrap;
+}
+
+body.admin-botanical .admin-branch-pill {
+  display: inline-flex;
+}
+
+.admin-branch-pill svg {
+  width: 16px;
+  height: 16px;
+  color: #24683b;
+}
+
+/* Image 2 Topbar Quick Links: Purchases | Stock | Sales */
+.admin-top-tabs {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  padding: 3px;
+  border-radius: 11px;
+  background: rgba(255, 255, 252, 0.56);
+  border: 1px solid rgba(22, 58, 36, 0.07);
+}
+
+body.admin-botanical .admin-top-tabs {
+  display: none;
+}
+
+body.admin-botanical.is-admin-role .admin-top-tabs {
+  display: inline-flex;
+}
+
+.top-tab-btn {
+  border: 0;
+  background: transparent;
+  color: #355240;
+  font-size: 0.79rem;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.top-tab-btn:hover {
+  background: rgba(27, 94, 54, 0.08);
+  color: #11361f;
+}
+
+.top-tab-btn.is-active {
+  background: #1b5e36;
+  color: #ffffff;
+}
+
+body.admin-botanical .breadcrumb {
+  display: none;
+}
+
+body.admin-botanical .global-search input {
+  border-radius: 12px;
+  background: rgba(255, 255, 252, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 10px rgba(24, 58, 34, 0.04);
+}
+
+body.admin-botanical .global-search input:focus {
+  border-color: #2f7d47;
+  box-shadow: 0 0 0 3px rgba(47, 125, 71, 0.12);
+}
+
+body.admin-botanical .avatar {
+  background: linear-gradient(135deg, #1b5e36 0%, #4b8f55 100%);
+}
+
+/* ---------- Workspace & Botanical Frosted Cards ---------- */
+body.admin-botanical .workspace {
+  padding: 18px 24px 32px;
+}
+
+body.admin-botanical .page-title {
+  color: #143622;
+  font-size: 1.48rem;
+  font-weight: 700;
+}
+
+body.admin-botanical .page-subtitle {
+  color: #556b5b;
+}
+
+.date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 252, 0.78);
+  box-shadow: 0 3px 12px rgba(24, 58, 34, 0.05);
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: #1b3d28;
+}
+
+.date-pill svg {
+  width: 15px;
+  height: 15px;
+  color: #24683b;
+}
+
+/* Frosted Botanical Card Surface */
+.bot-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: linear-gradient(145deg, rgba(255, 255, 252, 0.84) 0%, rgba(244, 249, 240, 0.72) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 10px 28px -8px rgba(26, 62, 36, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  padding: 16px 18px;
+}
+
+body.admin-botanical .card,
+body.admin-botanical .kpi-card,
+body.admin-botanical .module-card {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: linear-gradient(145deg, rgba(255, 255, 252, 0.84) 0%, rgba(244, 249, 240, 0.72) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 26px -10px rgba(26, 62, 36, 0.08);
+}
+
+body.admin-botanical .card-head {
+  border-bottom-color: rgba(22, 58, 36, 0.07);
+}
+
+body.admin-botanical .card-title {
+  color: #153a24;
+}
+
+body.admin-botanical .btn-teal {
+  background: linear-gradient(90deg, #1b5e36 0%, #3d854b 100%);
+  border-color: #1b5e36;
+}
+
+body.admin-botanical .btn-teal:hover {
+  background: #154b2b;
+}
+
+body.admin-botanical .text-btn {
+  color: #1d6438;
+}
+
+body.admin-botanical .table th {
+  background: rgba(235, 243, 230, 0.65);
+  color: #4b6553;
+  border-bottom-color: rgba(22, 58, 36, 0.08);
+}
+
+body.admin-botanical .table td {
+  border-bottom-color: rgba(22, 58, 36, 0.06);
+}
+
+body.admin-botanical .table tbody tr:hover {
+  background: rgba(236, 245, 231, 0.48);
+}
+
+/* Main Admin Overview Grid (Image 1 aesthetic + Image 2 widgets!) */
+.admin-grid-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.admin-left-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.admin-right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.admin-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.admin-mid-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+  gap: 14px;
+}
+
+.admin-low-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+  gap: 14px;
+}
+
+.bot-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.bot-card-title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #163a25;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.bot-metric {
+  font-size: 1.52rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #123320;
+  line-height: 1.15;
+}
+
+.bot-metric-sub {
+  font-size: 0.74rem;
+  color: #5b7261;
+  margin-top: 3px;
+}
+
+.trend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.trend-pill.neutral {
+  background: rgba(22, 58, 36, 0.08);
+  color: #4f6656;
+}
+
+.spark-svg {
+  width: 100%;
+  height: 76px;
+  display: block;
+  margin-top: 8px;
+}
+
+.stock-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 6px;
+}
+
+.stock-line {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.stock-line-label {
+  font-size: 0.69rem;
+  color: #647b69;
+  font-weight: 500;
+}
+
+.stock-line-val {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #153a24;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Segmented pills (Customer/Distributor & Slow/Fast Moving) */
+.seg-pills {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(22, 58, 36, 0.07);
+  gap: 2px;
+}
+
+.seg-pill {
+  border: 0;
+  background: transparent;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: #435d4c;
+  cursor: pointer;
+}
+
+.seg-pill.is-active {
+  background: #1b5e36;
+  color: #ffffff;
+}
+
+.tab-underline-bar {
+  display: flex;
+  gap: 18px;
+  border-bottom: 1px solid rgba(22, 58, 36, 0.09);
+  margin-bottom: 8px;
+}
+
+.tab-underline {
+  border: 0;
+  background: transparent;
+  padding: 6px 2px 9px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #607666;
+  cursor: pointer;
+  position: relative;
+}
+
+.tab-underline.is-active {
+  color: #143622;
+}
+
+.tab-underline.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2.5px;
+  border-radius: 99px;
+  background: #1b5e36;
+}
+
+/* Payment bar chart (Image 2 data in Image 1 green-sage palette) */
+.pay-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  height: 112px;
+  padding-top: 8px;
+}
+
+.pay-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.pay-bar-track {
+  width: 100%;
+  max-width: 56px;
+  height: 82px;
+  background: rgba(22, 58, 36, 0.05);
+  border-radius: 8px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.pay-bar-fill {
+  width: 100%;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, #4f9e60 0%, #1b5e36 100%);
+}
+
+.pay-bar-lbl {
+  font-size: 0.65rem;
+  color: #4f6756;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Right-side Due Payment & Refill Cards */
+.due-item {
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(22, 58, 36, 0.07);
+}
+
+.due-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.due-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.due-user {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.due-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #e1efe0;
+  color: #1b5e36;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.due-name {
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: #153a24;
+}
+
+.overdue-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.due-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 0.71rem;
+  color: #5c7262;
+}
+
+.due-meta strong {
+  display: block;
+  color: #173a25;
+  font-size: 0.74rem;
+  margin-top: 1px;
+}
+
+.due-amt strong {
+  color: #15803d;
+}
+
+.due-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+}
+
+.due-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #b91c1c;
+  cursor: pointer;
+}
+
+.due-link.remind {
+  color: #1b5e36;
+}
+
+.due-link:hover {
+  text-decoration: underline;
+}
+
+/* Signature Image 1 bottom full-width Dashboard & Module Management bar */
+.bottom-module-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 22px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: linear-gradient(90deg, rgba(246, 250, 241, 0.88) 0%, rgba(232, 243, 226, 0.84) 100%);
+  box-shadow: 0 10px 26px -10px rgba(26, 62, 36, 0.08);
+  flex-wrap: wrap;
+}
+
+.bmb-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bmb-shield {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #dcecd6;
+  color: #1b5e36;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bmb-shield svg {
+  width: 20px;
+  height: 20px;
+}
+
+.bmb-divider {
+  width: 1px;
+  height: 34px;
+  background: rgba(22, 58, 36, 0.14);
+}
+
+.bmb-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+body.admin-botanical .toggle input:checked + .toggle-track {
+  background: #14532d;
+}
+
+/* Expandable Sidebar Sub-Menu (Invoices -> Sales, Purchases, Sale Returns, Purchase Returns) */
+.nav-parent-caret {
+  margin-left: auto;
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s ease;
+  opacity: 0.72;
+}
+
+.nav-item.is-expanded .nav-parent-caret {
+  transform: rotate(180deg);
+}
+
+.nav-submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0 4px 12px;
+  padding: 4px 0 4px 10px;
+  border-left: 1.5px solid rgba(27, 94, 54, 0.16);
+}
+
+.nav-submenu[hidden] {
+  display: none;
+}
+
+.nav-subitem {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #365240;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 6.5px 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-subitem svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.85;
+}
+
+.nav-subitem:hover {
+  background: rgba(27, 94, 54, 0.08);
+  color: #11351f;
+}
+
+.nav-subitem.is-active {
+  background: rgba(27, 94, 54, 0.13);
+  color: #134a29;
+  font-weight: 700;
+}
+
+body.admin-botanical.sidebar-collapsed .nav-submenu,
+body.admin-botanical.sidebar-collapsed .nav-parent-caret {
+  display: none;
+}
+
+/* ---------- Invoices Suite (4 Sub-Pages in Botanical Glass UI) ---------- */
+.inv-head-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.inv-kpis {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+
+.inv-kpi {
+  text-align: right;
+  line-height: 1.25;
+}
+
+.inv-kpi-val {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #143622;
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-kpi-val.pos {
+  color: #15803d;
+}
+
+.inv-kpi-val.neg {
+  color: #c2410c;
+}
+
+.inv-kpi-lbl {
+  font-size: 0.7rem;
+  color: #5b7261;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.inv-filter-toggle {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1b5e36;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.inv-toolbar {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.5fr) minmax(210px, 1fr) minmax(130px, 0.7fr) minmax(130px, 0.7fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.inv-toolbar[hidden] {
+  display: none;
+}
+
+.inv-search-combo {
+  display: flex;
+  align-items: center;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(22, 58, 36, 0.14);
+  background: rgba(255, 255, 252, 0.86);
+  overflow: hidden;
+}
+
+.inv-search-combo select {
+  height: 100%;
+  border: 0;
+  border-right: 1px solid rgba(22, 58, 36, 0.1);
+  background: transparent;
+  padding: 0 10px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: #173a25;
+  outline: none;
+  cursor: pointer;
+}
+
+.inv-search-combo input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0 11px;
+  font-size: 0.8rem;
+  color: #143622;
+  outline: none;
+}
+
+.inv-ctrl {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(22, 58, 36, 0.14);
+  background: rgba(255, 255, 252, 0.86);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #173a25;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  outline: none;
+  cursor: pointer;
+}
+
+.inv-row-click {
+  cursor: pointer;
+}
+
+.inv-status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 58px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.inv-status-pill.paid {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.inv-status-pill.due {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.inv-status-pill.overdue {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.inv-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  border-top: 1px solid rgba(22, 58, 36, 0.08);
+  background: rgba(242, 248, 238, 0.72);
+}
+
+.inv-hotkey-hint {
+  font-size: 0.74rem;
+  color: #5b7261;
+}
+
+.inv-hotkey-hint strong {
+  color: #163a25;
+}
+
+.inv-empty-state {
+  padding: 46px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.inv-empty-state p {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #496150;
+}
+
+/* ---------- Additional 10 Admin Pages Styles ---------- */
+.ob-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ob-tile {
+  border-radius: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 14px rgba(24, 58, 34, 0.045);
+}
+
+.ob-tile .ob-num { font-size: 1.25rem; font-weight: 700; color: #143622; }
+.ob-tile .ob-lbl { font-size: 0.82rem; font-weight: 700; color: #173a25; margin-top: 6px; }
+.ob-tile .ob-sub { font-size: 0.69rem; color: #526a58; margin-top: 2px; }
+.ob-tile.c1 { background: linear-gradient(135deg, #e0eaff 0%, #eef4ff 100%); }
+.ob-tile.c2 { background: linear-gradient(135deg, #ffe2e8 0%, #fff1f4 100%); }
+.ob-tile.c3 { background: linear-gradient(135deg, #ffebd6 0%, #fff5ea 100%); }
+.ob-tile.c4 { background: linear-gradient(135deg, #dcfce7 0%, #eefdf3 100%); }
+.ob-tile.c5 { background: linear-gradient(135deg, #efe2ff 0%, #f7f0ff 100%); }
+
+.h-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(220px, 1fr);
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.h-strip.brands { grid-auto-columns: minmax(145px, 1fr); }
+.h-strip.cats { grid-auto-columns: minmax(160px, 1fr); }
+
+.dist-card {
+  padding: 13px 14px;
+  border-radius: 13px;
+  border: 1px solid rgba(22, 58, 36, 0.1);
+  background: rgba(255, 255, 252, 0.85);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.brand-card {
+  height: 76px;
+  border-radius: 13px;
+  border: 1px solid rgba(22, 58, 36, 0.1);
+  background: rgba(255, 255, 252, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #163a25;
+}
+
+.cat-card {
+  border-radius: 13px;
+  border: 1px solid rgba(22, 58, 36, 0.1);
+  background: rgba(255, 255, 252, 0.88);
+  overflow: hidden;
+  text-align: center;
+}
+
+.cat-thumb {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #1b5e36;
+  background: linear-gradient(135deg, #e1f0dc 0%, #f1f7ec 100%);
+}
+
+.cat-name {
+  padding: 9px 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #153a24;
+}
+
+.ops-row-tabs {
+  display: flex;
+  gap: 18px;
+  border-bottom: 1px solid rgba(22, 58, 36, 0.09);
+  margin-bottom: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 1px;
+}
+
+.ops-row-tabs button {
+  white-space: nowrap;
+}
+
+.fu-split {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.fu-banner {
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.73rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.fu-med-box {
+  border: 1px solid rgba(22, 58, 36, 0.1);
+  background: rgba(247, 251, 244, 0.8);
+  border-radius: 13px;
+  padding: 14px 16px;
+}
+
+.fu-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.acc-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.inv-status-pill.info {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.star-btn {
+  border: 0;
+  background: transparent;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #94a3b8;
+  padding: 2px 6px;
+}
+
+.star-btn.is-starred {
+  color: #d97706;
+}
+
+@media (max-width: 1240px) {
+  .ob-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fu-split,
+  .fu-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Control Center Split Layout ---------- */
+.cc-layout {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.cc-sidebar {
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cc-group-lbl {
+  padding: 12px 10px 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #6b806f;
+}
+
+.cc-nav-btn {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #274132;
+  font-size: 0.81rem;
+  font-weight: 500;
+  padding: 8.5px 10px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cc-nav-btn:hover {
+  background: rgba(27, 94, 54, 0.07);
+  color: #11351f;
+}
+
+.cc-nav-btn.is-active {
+  background: rgba(27, 94, 54, 0.13);
+  color: #134a29;
+  font-weight: 700;
+}
+
+.cc-new-pill {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #be185d;
+  color: #ffffff;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.cc-content {
+  padding: 18px 20px;
+  min-width: 0;
+}
+
+.cc-toggle-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(22, 58, 36, 0.1);
+  background: rgba(255, 255, 252, 0.82);
+}
+
+.cc-dropzone {
+  height: 112px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(27, 94, 54, 0.28);
+  background: rgba(242, 248, 238, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: #496652;
+}
+
+.cc-map-preview {
+  height: 150px;
+  border-radius: 14px;
+  border: 1px solid rgba(22, 58, 36, 0.1);
+  background:
+    linear-gradient(0deg, rgba(22, 58, 36, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(22, 58, 36, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    #eef5e8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.cc-map-pin {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #1b5e36;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(27, 94, 54, 0.28);
+}
+
+.cc-plan-hero {
+  border-radius: 16px;
+  padding: 18px 20px;
+  background: linear-gradient(135deg, #133b24 0%, #215f3a 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 26px -8px rgba(19, 59, 36, 0.36);
+}
+
+.cc-addon-row {
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(22, 58, 36, 0.1);
+  background: rgba(255, 255, 252, 0.86);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 0.83rem;
+  color: #143622;
+}
+
+.cc-addon-row:hover {
+  background: #eef6e9;
+}
+
+@media (max-width: 1120px) {
+  .cc-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Unified Hospital Administration & Control Centre ---------- */
+.ha-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 5px;
+  border-radius: 14px;
+  background: rgba(255, 255, 252, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 14px rgba(24, 58, 34, 0.045);
+}
+
+.ha-tab {
+  border: 0;
+  background: transparent;
+  color: #365240;
+  font-size: 0.77rem;
+  font-weight: 600;
+  padding: 7.5px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ha-tab:hover {
+  background: rgba(27, 94, 54, 0.08);
+  color: #11351f;
+}
+
+.ha-tab.is-active {
+  background: linear-gradient(90deg, #1b5e36 0%, #4d8f56 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(27, 94, 54, 0.24);
+}
+
+.ha-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ha-kpi {
+  padding: 12px 15px;
+  border-radius: 13px;
+  border: 1px solid rgba(22, 58, 36, 0.09);
+  background: rgba(255, 255, 252, 0.85);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ha-kpi span {
+  font-size: 0.72rem;
+  color: #5b7261;
+  font-weight: 600;
+}
+
+.ha-kpi strong {
+  font-size: 1.28rem;
+  color: #143622;
+  font-variant-numeric: tabular-nums;
+}
+
+.ha-toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.ha-toolbar .input {
+  min-width: 240px;
+}
+
+.ha-preview-box {
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #e9f5e6;
+  border: 1px solid rgba(27, 94, 54, 0.2);
+  color: #143622;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 1100px) {
+  .ha-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1240px) {
+  .inv-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1240px) {
+  .admin-grid-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-kpi-row,
+  .admin-mid-row,
+  .admin-low-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  body.admin-botanical .hms-main {
+    margin-left: 0;
+  }
+
+  body.admin-botanical .admin-top-tabs,
+  body.admin-botanical .admin-branch-pill {
+    display: none;
+  }
+
+  .bmb-divider {
+    display: none;
+  }
+}

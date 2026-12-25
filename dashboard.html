@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YOPAC — Hospital Management System</title>
+    <link rel="icon" type="image/png" sizes="256x256" href="assets/yopac-favicon.png?v=1" />
+    <link rel="apple-touch-icon" href="assets/yopac-favicon.png?v=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="hms.css?v=4" />
+    <link rel="stylesheet" href="hms-admin-botanical.css?v=9" />
+    <link rel="stylesheet" href="hms-shared-ext.css?v=2" />
+    <link rel="stylesheet" href="hms-chatbot.css?v=3" />
+  </head>
+  <body class="admin-botanical">
+    <div class="hms-shell" id="hms-shell">
+      <!-- Mobile sidebar backdrop -->
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+      <!-- Persistent role-specific sidebar -->
+      <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+        <div class="sidebar-brand">
+          <a href="dashboard.html" class="brand-link" id="hms-brand-link" aria-label="YOPAC Hospital Management System">
+            <img src="assets/yopac-logo-login.png" alt="Yopac" class="sidebar-logo-img" id="sidebar-logo-img" />
+            <span class="brand-sub" id="sidebar-role-badge">Hospital HMS</span>
+          </a>
+          <button
+            type="button"
+            class="icon-btn sidebar-close-btn"
+            id="sidebar-close-btn"
+            aria-label="Close navigation menu"
+          >
+            <svg viewBox="0 0 20 20" fill="none">
+              <path
+                d="M5 5L15 15M15 5L5 15"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Role switcher quick select (respects enabled/disabled modules!) -->
+        <div class="sidebar-switcher" id="sidebar-switcher">
+          <label for="dashboard-switcher-select" class="switcher-label">Active Portal</label>
+          <select id="dashboard-switcher-select" class="switcher-select" aria-label="Switch dashboard"></select>
+        </div>
+
+        <!-- Sidebar Search All (Image 1 & Image 2, shown on Admin) -->
+        <div class="sidebar-search">
+          <div class="sidebar-search-inner">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9.25" cy="9.25" r="5.5" stroke="currentColor" stroke-width="1.5" />
+              <path d="M13.5 13.5L16.5 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <input type="search" id="sidebar-search-input" placeholder="Search all..." aria-label="Search sidebar" />
+            <span class="kbd-hint">Ctrl + K</span>
+          </div>
+        </div>
+
+        <!-- Dynamically populated role-specific navigation -->
+        <nav class="sidebar-nav" id="sidebar-nav"></nav>
+
+        <!-- Image 1 Signature Pinned Module Management Shortcut (Admin only) -->
+        <button type="button" class="sidebar-module-shortcut" id="sidebar-module-shortcut">
+          <span class="shortcut-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="10" r="2.6" stroke="currentColor" stroke-width="1.5" />
+              <path d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="shortcut-text">
+            <span class="shortcut-title">Dashboard &amp; Module Management</span>
+            <span class="shortcut-sub">Manage dashboard access and modules</span>
+          </span>
+        </button>
+
+        <div class="sidebar-footer">
+          <button type="button" class="sidebar-collapse-btn" id="sidebar-collapse-btn">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M12.5 5L7.5 10L12.5 15M4 4V16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="collapse-label">Collapse Sidebar</span>
+          </button>
+          <a href="index.html" class="sidebar-logout" id="logout-btn">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M7.5 3.75H5.25C4.42157 3.75 3.75 4.42157 3.75 5.25V14.75C3.75 15.5784 4.42157 16.25 5.25 16.25H7.5M12.75 13.5L16.25 10L12.75 6.5M16.25 10H7.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Sign out</span>
+          </a>
+          <p class="sidebar-copy">© 2026 Yochap Tech Solutions Pvt. Ltd.</p>
+        </div>
+      </aside>
+
+      <!-- Main content area -->
+      <div class="hms-main">
+        <!-- Sticky enterprise top navigation bar -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              class="icon-btn menu-toggle-btn"
+              id="menu-toggle-btn"
+              aria-label="Open navigation menu"
+            >
+              <svg viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M3.5 5.5H16.5M3.5 10H16.5M3.5 14.5H16.5"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+
+            <div class="admin-branch-pill">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 16.5V5.5C4 4.67 4.67 4 5.5 4H14.5C15.33 4 16 4.67 16 5.5V16.5M2.5 16.5H17.5M10 7V11M8 9H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <span>Yopac Multispecialty Hospital</span>
+            </div>
+
+            <div class="admin-top-tabs" role="tablist" aria-label="Quick navigation">
+              <button type="button" class="top-tab-btn" data-top-sec="purchases">Purchases</button>
+              <button type="button" class="top-tab-btn" data-top-sec="stock">Stock</button>
+              <button type="button" class="top-tab-btn" data-top-sec="sales">Sales</button>
+            </div>
+
+            <div class="topbar-heading">
+              <div class="breadcrumb">
+                <span id="crumb-role">Hospital Admin</span>
+                <span class="crumb-sep">/</span>
+                <span id="crumb-section" class="crumb-current">Overview</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="global-search">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="9.25" cy="9.25" r="5.5" stroke="currentColor" stroke-width="1.5" />
+                <path
+                  d="M13.5 13.5L16.5 16.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <input
+                type="search"
+                id="global-search-input"
+                placeholder="Search patients, UHID, ABHA, orders..."
+                aria-label="Global search"
+              />
+            </div>
+
+            <div class="topbar-actions">
+              <!-- Notifications popover trigger -->
+              <div class="popover-anchor">
+                <button
+                  type="button"
+                  class="icon-btn top-icon-btn"
+                  id="notif-btn"
+                  aria-label="Notifications"
+                  aria-expanded="false"
+                >
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 2.75C7.1 2.75 4.75 5.1 4.75 8V11.1L3.35 13.2C3.06 13.63 3.37 14.25 3.9 14.25H16.1C16.63 14.25 16.94 13.63 16.65 13.2L15.25 11.1V8C15.25 5.1 12.9 2.75 10 2.75Z"
+                      stroke="currentColor"
+                      stroke-width="1.45"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M8 14.75C8.2 15.9 9 16.75 10 16.75C11 16.75 11.8 15.9 12 14.75"
+                      stroke="currentColor"
+                      stroke-width="1.45"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <span class="notif-dot" id="notif-dot"></span>
+                </button>
+                <div class="popover-panel" id="notif-panel" hidden>
+                  <div class="popover-head">
+                    <strong>Notifications</strong>
+                    <button type="button" class="text-btn" id="notif-mark-read">Mark all read</button>
+                  </div>
+                  <div class="notif-list" id="notif-list"></div>
+                </div>
+              </div>
+
+              <!-- Settings shortcut -->
+              <button
+                type="button"
+                class="icon-btn top-icon-btn"
+                id="settings-shortcut-btn"
+                aria-label="Settings"
+                title="Hospital settings"
+              >
+                <svg viewBox="0 0 20 20" fill="none">
+                  <circle cx="10" cy="10" r="2.6" stroke="currentColor" stroke-width="1.45" />
+                  <path
+                    d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3"
+                    stroke="currentColor"
+                    stroke-width="1.45"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+
+              <!-- User profile popover -->
+              <div class="popover-anchor">
+                <button
+                  type="button"
+                  class="profile-btn"
+                  id="profile-btn"
+                  aria-expanded="false"
+                >
+                  <span class="avatar" id="topbar-avatar">AR</span>
+                  <span class="profile-meta">
+                    <span class="profile-name" id="topbar-user-name">Dr. Ananya Rao</span>
+                    <span class="profile-role" id="topbar-user-role">Hospital Admin</span>
+                  </span>
+                  <svg class="profile-caret" viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M4.5 6.25L8 9.75L11.5 6.25"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+                <div class="popover-panel profile-menu" id="profile-menu" hidden>
+                  <div class="profile-menu-head">
+                    <strong id="menu-user-name">Dr. Ananya Rao</strong>
+                    <span id="menu-user-id">Emp ID: YPC-001</span>
+                  </div>
+                  <button type="button" class="menu-item" id="menu-settings-btn">
+                    Account &amp; Preferences
+                  </button>
+                  <button type="button" class="menu-item" id="menu-modules-btn">
+                    Dashboard &amp; Modules
+                  </button>
+                  <div class="menu-divider"></div>
+                  <a href="index.html" class="menu-item danger" id="menu-logout-btn">Sign out</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Role view workspace -->
+        <main class="workspace" id="workspace" aria-live="polite"></main>
+      </div>
+    </div>
+
+    <!-- Reusable Modal Dialog -->
+    <div class="modal-overlay" id="modal-overlay" hidden>
+      <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true">
+        <div class="modal-head">
+          <h3 class="modal-title" id="modal-title">Modal</h3>
+          <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Close modal">
+            <svg viewBox="0 0 20 20" fill="none">
+              <path
+                d="M5 5L15 15M15 5L5 15"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-foot" id="modal-foot"></div>
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="hms-toast" id="hms-toast" role="status" aria-live="polite" hidden>
+      <span class="toast-indicator"></span>
+      <span id="hms-toast-text"></span>
+    </div>
+
+    <script src="hms-data.js?v=8"></script>
+    <script src="hms-hospital-admin-data.js?v=2"></script>
+    <script src="hms-views-core.js?v=8"></script>
+    <script src="hms-views-ops.js?v=8"></script>
+    <script src="hms-role-clinical.js?v=1"></script>
+    <script src="hms-role-ops.js?v=2"></script>
+    <script src="hms-admin-invoices.js?v=4"></script>
+    <script src="hms-admin-ops.js?v=4"></script>
+    <script src="hms-admin-control.js?v=3"></script>
+    <script src="hms-hospital-admin.js?v=3"></script>
+    <script src="hms-admin-view.js?v=6"></script>
+    <script src="hms-app.js?v=13"></script>
+    <script src="hms-chatbot.js?v=3"></script>
+  </body>
+</html>

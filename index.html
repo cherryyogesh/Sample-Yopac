@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yopac</title>
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/yopac-favicon.png?v=1" />
+  <link rel="apple-touch-icon" href="assets/yopac-favicon.png?v=1" />
+  <meta name="description"
+    content="Sign in to Yopac — Hospital Management System portal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=11" />
+</head>
+
+<body>
+  <!-- Ambient sunlit botanical background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="sun-glow"></div>
+    <div class="sage-wash"></div>
+    <div class="bokeh bokeh-1"></div>
+    <div class="bokeh bokeh-2"></div>
+    <div class="bokeh bokeh-3"></div>
+    <div class="bokeh bokeh-4"></div>
+  </div>
+
+  <!-- Real-time 3D Botanical DNA Helix Canvas -->
+  <canvas id="dna-canvas" class="dna-canvas" aria-label="Interactive 3D botanical DNA double helix"></canvas>
+
+  <!-- Minimal top header: centered Yopac logo -->
+  <header class="topbar">
+    <a href="#signin" class="brand" id="brand-link" aria-label="Yopac home">
+      <img src="assets/yopac-logo-login.png" alt="Yopac" class="brand-logo-img" />
+    </a>
+  </header>
+
+  <!-- Main split editorial login stage -->
+  <main class="stage">
+    <!-- Vertical left-edge progress indicator (signature video detail) -->
+    <aside class="edge-rail" aria-hidden="true">
+      <div class="rail-track">
+        <div class="rail-active" id="rail-active"></div>
+        <span class="rail-dot" id="rail-dot"></span>
+      </div>
+    </aside>
+
+    <!-- Left editorial + login column -->
+    <section class="auth-column" aria-live="polite">
+      <!-- Sign In View -->
+      <div class="auth-view is-active" id="view-signin" data-view="signin">
+        <form class="auth-form" id="signin-form" novalidate>
+          <div class="field-group">
+            <label for="signin-role" class="field-label">Role</label>
+            <div class="input-wrap select-wrap">
+              <svg class="input-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M10 2.75L15.75 5.25V9.5C15.75 13.08 13.3 16.03 10 17.25C6.7 16.03 4.25 13.08 4.25 9.5V5.25L10 2.75Z"
+                  stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
+                <path d="M7.5 10L9.25 11.75L12.75 8.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+              <select id="signin-role" name="role" class="field-input field-select with-icon">
+                <option value="admin">Hospital Admin</option>
+                <option value="reception">Receptionist</option>
+                <option value="doctor">Doctor</option>
+                <option value="nursing">Nurse</option>
+                <option value="laboratory">Lab Technician</option>
+                <option value="billing">Billing Executive</option>
+                <option value="pharmacy">Pharmacist</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="signin-username" class="field-label">Username</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="6.75" r="3" stroke="currentColor" stroke-width="1.35" />
+                <path d="M3.75 16.25C4.62 13.45 7.08 11.75 10 11.75C12.92 11.75 15.38 13.45 16.25 16.25"
+                  stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+              </svg>
+              <input id="signin-username" name="username" type="text" class="field-input"
+                placeholder="Enter your username" autocomplete="username" required />
+            </div>
+            <p class="field-error" id="signin-username-error"></p>
+          </div>
+
+          <div class="field-group">
+            <div class="label-row">
+              <label for="signin-password" class="field-label">Password</label>
+              <button type="button" class="inline-link" data-switch="reset">
+                Forgot password?
+              </button>
+            </div>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="4.25" y="8.75" width="11.5" height="7.5" rx="2" stroke="currentColor" stroke-width="1.35" />
+                <path d="M6.75 8.75V6.75C6.75 4.95507 8.20507 3.5 10 3.5C11.7949 3.5 13.25 4.95507 13.25 6.75V8.75"
+                  stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+              </svg>
+              <input id="signin-password" name="password" type="password" class="field-input"
+                placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" class="pw-toggle" data-target="signin-password"
+                aria-label="Toggle password visibility">
+                <svg class="eye-open" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M2.2 10C3.8 6.4 6.7 4.6 10 4.6C13.3 4.6 16.2 6.4 17.8 10C16.2 13.6 13.3 15.4 10 15.4C6.7 15.4 3.8 13.6 2.2 10Z"
+                    stroke="currentColor" stroke-width="1.35" />
+                  <circle cx="10" cy="10" r="2.3" stroke="currentColor" stroke-width="1.35" />
+                </svg>
+                <svg class="eye-closed" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M3 3L17 17M8.1 5.05C8.72 4.9 9.35 4.82 10 4.82C13.3 4.82 16.2 6.55 17.8 10C17.16 11.38 16.27 12.5 15.2 13.34M12.1 14.95C11.43 15.1 10.72 15.18 10 15.18C6.7 15.18 3.8 13.45 2.2 10C2.95 8.38 4.02 7.11 5.31 6.21"
+                    stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+            <p class="field-error" id="signin-password-error"></p>
+          </div>
+
+          <div class="form-meta">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember-me" checked />
+              <span class="checkbox-box" aria-hidden="true"></span>
+              <span>Keep lab session active (12h)</span>
+            </label>
+          </div>
+
+          <div class="action-row">
+            <button type="submit" class="btn-primary" id="signin-submit">
+              <span class="btn-label">Sign in to workspace</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <svg class="btn-arrow" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M3.5 9H14.5M14.5 9L10.25 4.75M14.5 9L10.25 13.25" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Request Access View -->
+      <div class="auth-view" id="view-request" data-view="request" hidden>
+        <p class="eyebrow">
+          <span class="eyebrow-text">Lab Onboarding</span>
+        </p>
+        <h1 class="headline">Request credentials</h1>
+        <p class="subcopy">
+          Join Yopac’s validated genomic workspace. Lab administrators typically verify institutional requests within 24
+          hours.
+        </p>
+
+        <form class="auth-form" id="request-form" novalidate>
+          <div class="field-pair">
+            <div class="field-group">
+              <label for="req-name" class="field-label">Full name</label>
+              <div class="input-wrap">
+                <input id="req-name" type="text" class="field-input no-icon" placeholder="Dr. Elena Vance" required />
+              </div>
+              <p class="field-error" id="req-name-error"></p>
+            </div>
+            <div class="field-group">
+              <label for="req-role" class="field-label">Lab role</label>
+              <div class="input-wrap select-wrap">
+                <select id="req-role" class="field-input no-icon field-select">
+                  <option value="researcher">Research Scientist</option>
+                  <option value="bioinfo">Bioinformatician</option>
+                  <option value="clinician">Clinical Geneticist</option>
+                  <option value="director">Lab Director / PI</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="req-email" class="field-label">Institutional email</label>
+            <div class="input-wrap">
+              <input id="req-email" type="email" class="field-input no-icon" placeholder="name@university.edu"
+                required />
+            </div>
+            <p class="field-error" id="req-email-error"></p>
+          </div>
+
+          <div class="field-group">
+            <label for="req-org" class="field-label">Department / Laboratory</label>
+            <div class="input-wrap">
+              <input id="req-org" type="text" class="field-input no-icon" placeholder="Molecular Diagnostics Unit"
+                required />
+            </div>
+            <p class="field-error" id="req-org-error"></p>
+          </div>
+
+          <div class="action-row">
+            <button type="submit" class="btn-primary" id="req-submit">
+              <span class="btn-label">Submit access request</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <svg class="btn-arrow" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M3.5 9H14.5M14.5 9L10.25 4.75M14.5 9L10.25 13.25" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <p class="switch-prompt">
+          Already have active credentials?
+          <button type="button" class="inline-link strong" data-switch="signin">
+            Back to sign in
+          </button>
+        </p>
+      </div>
+
+      <!-- Forgot Password View -->
+      <div class="auth-view" id="view-reset" data-view="reset" hidden>
+        <p class="eyebrow">
+          <span class="eyebrow-text">Account Recovery</span>
+        </p>
+        <h1 class="headline">Reset password</h1>
+        <p class="subcopy">
+          Enter your registered laboratory email and we’ll send a single-use recovery link valid for 15 minutes.
+        </p>
+
+        <form class="auth-form" id="reset-form" novalidate>
+          <div class="field-group">
+            <label for="reset-email" class="field-label">Institutional email</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M3 5.75C3 4.7835 3.7835 4 4.75 4H15.25C16.2165 4 17 4.7835 17 5.75V14.25C17 15.2165 16.2165 16 15.25 16H4.75C3.7835 16 3 15.2165 3 14.25V5.75Z"
+                  stroke="currentColor" stroke-width="1.35" />
+                <path d="M3.5 6L9.14 9.76C9.66 10.11 10.34 10.11 10.86 9.76L16.5 6" stroke="currentColor"
+                  stroke-width="1.35" stroke-linecap="round" />
+              </svg>
+              <input id="reset-email" type="email" class="field-input" placeholder="researcher@yopac.lab" required />
+            </div>
+            <p class="field-error" id="reset-email-error"></p>
+          </div>
+
+          <div class="action-row">
+            <button type="submit" class="btn-primary" id="reset-submit">
+              <span class="btn-label">Send recovery link</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <svg class="btn-arrow" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M3.5 9H14.5M14.5 9L10.25 4.75M14.5 9L10.25 13.25" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <p class="switch-prompt">
+          Remembered your password?
+          <button type="button" class="inline-link strong" data-switch="signin">
+            Return to sign in
+          </button>
+        </p>
+      </div>
+
+      <!-- Post-Auth Confirmation View -->
+      <div class="auth-view" id="view-success" data-view="success" hidden>
+        <p class="eyebrow">
+          <span class="eyebrow-text" id="success-eyebrow">Session Verified</span>
+        </p>
+        <h1 class="headline" id="success-headline">Welcome back</h1>
+        <p class="subcopy" id="success-copy">
+          Your genomic workspace is ready. Encrypted telemetry and sequencing queues are synchronized.
+        </p>
+
+        <div class="success-details" id="success-details">
+          <div class="detail-item">
+            <span class="detail-title">Identity verified</span>
+            <span class="detail-desc" id="success-identity">researcher@yopac.lab</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-title">Environment</span>
+            <span class="detail-desc">Yopac Core v4.2 · ISO 15189 &amp; HIPAA compliant</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-title">Active cluster</span>
+            <span class="detail-desc">Helix-03 · 14 pipelines ready</span>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary" id="success-return-btn">
+            <span class="btn-label">Sign out / switch account</span>
+            <svg class="btn-arrow" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M3.5 9H14.5M14.5 9L10.25 4.75M14.5 9L10.25 13.25" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Quiet footer with copyright only -->
+  <footer class="footer">
+    <div class="footer-left">
+      <span>© 2026 Yochap Tech Solutions Pvt. Ltd.</span>
+    </div>
+  </footer>
+
+  <!-- Subtle inline toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-dot"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <script src="dna-helix.js?v=11"></script>
+  <script src="app.js?v=12"></script>
+</body>
+
+</html>
